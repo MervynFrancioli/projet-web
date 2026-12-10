@@ -148,6 +148,54 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 /* ==========================================================
    4. ACCUEIL : bande-annonce, dégradé et introduction.
    ========================================================== */
+
+/* Conteneur de la vidéo */
+.intro-video {
+    position: relative;
+    width: 100%;
+    height: 80vh;
+    overflow: hidden;
+    flex-shrink: 0;
+    background: black;
+}
+
+/* Dimensions de la vidéo */
+.intro-video video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.intro-video::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 40%;
+
+    background: linear-gradient(
+        to bottom,
+        transparent,
+        black
+    );
+
+    pointer-events: none;
+}
+
+.video-transition {
+    width: 100%;
+    height: 100px;
+    flex-shrink: 0;
+
+    background: linear-gradient(
+        to bottom,
+        black,
+        transparent
+    );
+}
+
 .hero {
     background: linear-gradient(to bottom, #191a21 0%, #191a21 75%, var(--background) 100%);
     padding: 1.5rem 5% 3rem;
