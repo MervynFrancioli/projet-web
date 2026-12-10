@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accueil | Swiss Smash</title>
+    <!-- Toutes les pages utilisent les mêmes fichiers CSS et JavaScript. -->
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <!-- HEADER : le logo renvoie toujours vers la page d'accueil. -->
+    <header class="site-header">
+        <div class="top-bar">
+            <a class="brand" href="index.html" aria-label="Swiss Smash — Accueil" aria-current="page">
+                <span class="logo" aria-hidden="true"></span>
+                <span>SWISS<span class="brand-accent">SMASH</span></span>
+            </a>
+            <!-- Ces deux réglages sont gérés dans script.js. -->
+            <div class="settings">
+                <button id="theme-toggle" type="button" aria-pressed="false">Mode sombre</button>
+                <div class="font-control">
+                    <label for="font-size">Taille du texte</label>
+                    <input id="font-size" type="range" min="90" max="140" step="5" value="100">
+                    <output id="font-value" for="font-size">100%</output>
+                </div>
+            </div>
+        </div>
+        <!-- NAVIGATION : href indique le nom du fichier HTML à ouvrir. -->
+        <nav class="main-nav" aria-label="Navigation principale">
+            <a href="ranking.html">Ranking</a>
+            <a href="characters.html">Characters</a>
+            <a href="events.html">Events</a>
+            <a href="rules.html">Rules</a>
+        </nav>
+    </header>
+
+    <main id="main-content">
+        <!-- SECTION VIDÉO : modifie l'identifiant YouTube dans data-video-id
+             et le lien href en dessous pour changer de bande-annonce.
+             Le JavaScript charge le lecteur lorsque l'utilisateur clique. -->
+        <section class="hero" aria-label="Bande-annonce de Super Smash Bros. Ultimate">
+            <div class="video-frame" id="video-frame">
+                <div class="video-cover">
+                    <span class="hero-kicker">NINTENDO SWITCH / 2018</span>
+                    <p class="hero-title">SUPER SMASH BROS.<br><span>ULTIMATE</span></p>
+                    <button class="play-button" id="play-video" data-video-id="EXnbMp1yr1k" type="button">
+                        <span aria-hidden="true">▶</span> Voir la bande-annonce
+                    </button>
+                </div>
+            </div>
+            <!-- Ce lien reste disponible si YouTube bloque le lecteur intégré. -->
+            <a class="video-source" href="https://www.youtube.com/watch?v=EXnbMp1yr1k" target="_blank" rel="noopener noreferrer">Vidéo officielle sur YouTube ↗</a>
+        </section>
+
+        <!-- CORPS DE LA PAGE : change librement les titres et les paragraphes. -->
+        <section class="intro content-width" aria-labelledby="intro-title">
+            <p class="eyebrow">LA SCÈNE COMPÉTITIVE SUISSE</p>
+            <h1 id="intro-title">Smash Bros. et la compétition en Suisse<span class="accent">.</span></h1>
+            <div class="intro-box">
+                <h2>Qu'est-ce que Super Smash Bros. Ultimate ?</h2>
+                <p>Super Smash Bros. Ultimate est un jeu de combat dans lequel des personnages issus de différents univers de jeux vidéo s'affrontent sur des plateformes. Contrairement à de nombreux jeux de combat, l'objectif est d'éjecter ses adversaires du terrain. Plus un personnage accumule de dégâts, plus il est facile de le projeter.</p>
+                <p>En Suisse, des joueurs se retrouvent lors de tournois pour s'affronter, progresser et partager leur passion. Ce site a pour but de faire découvrir cette communauté et de présenter une sélection des meilleurs joueurs du pays, ainsi que les personnages, les événements et les règles de la compétition.</p>
+                <p class="notice"><strong>À savoir :</strong> le classement proposé sur ce site est personnel, subjectif et non exhaustif. Il ne constitue pas un classement officiel de la scène suisse.</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER : modifie les remerciements ici, sur chaque page. -->
+    <footer class="site-footer">
+        <p><strong>Remerciements</strong> — À la communauté Smash suisse.</p>
+        <p class="footer-note">Projet indépendant de fans, non affilié à Nintendo.</p>
+    </footer>
+</body>
+</html>

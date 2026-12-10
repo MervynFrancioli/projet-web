@@ -9,18 +9,47 @@
 </head>
 <body>
   <header>
-    <h1>Titre de mon site</h1>
-    <nav>
-      <a href="index.html">Accueil</a>
-    </nav>
+  
+    <div class="top-bar">
+            <a class="brand" href="index.html" aria-label="Swiss Smash — Accueil" aria-current="page">
+                <span class="logo" aria-hidden="true"></span>
+                <span>Suisse Smash <span class="brand-accent">Ranking</span></span>
+            </a>
+            <!-- Ces deux réglages sont gérés dans script.js. -->
+            <div class="settings">
+                <button id="theme-toggle" type="button" aria-pressed="false">Mode sombre</button>
+                <div class="font-control">
+                    <label for="font-size">Taille du texte</label>
+                    <input id="font-size" type="range" min="90" max="140" step="5" value="100">
+                    <output id="font-value" for="font-size">100%</output>
+                </div>
+            </div>
+        </div>
+        <!-- NAVIGATION : href indique le nom du fichier HTML à ouvrir. -->
+        <nav class="main-nav" aria-label="Navigation principale">
+            <a href="ranking.html">Ranking</a>
+            <a href="characters.html">Characters</a>
+            <a href="events.html">Events</a>
+            <a href="rules.html">Rules</a>
   </header>
 
   <main>
-    <p>Site en construction.</p>
+    <!-- CORPS DE LA PAGE : change librement les titres et les paragraphes. -->
+        <section class="intro content-width" aria-labelledby="intro-title">
+            
+            <h1 id="intro-title">Smash Bros et la compétition en Suisse.</h1>
+            <div class="intro-box">
+                <h2>Qu'est-ce que Super Smash Bros. Ultimate ?</h2>
+                <p>Super Smash Bros. Ultimate est un jeu de combat dans lequel des personnages issus de différents univers de jeux vidéo s'affrontent sur des plateformes. Contrairement à de nombreux jeux de combat, l'objectif est d'éjecter ses adversaires du terrain. Plus un personnage accumule de dégâts, plus il est facile de le projeter.</p>
+                <p>En Suisse, des joueurs se retrouvent lors de tournois pour s'affronter, progresser et partager leur passion. Ce site a pour but de faire découvrir cette communauté et de présenter une sélection des meilleurs joueurs du pays, ainsi que les personnages, les événements et les règles de la compétition.</p>
+                <p class="notice"><strong>À savoir :</strong> le classement proposé sur ce site est personnel, subjectif et non exhaustif. Il ne constitue pas un classement officiel de la scène suisse.</p>
+            </div>
+        </section>
   </main>
 
   <footer>
-    <p>Prénom Nom · 3MOCINF1 · Gymnase du Bugnon</p>
+    <p>Mervyn Francioli · 3MOCINF1 · Gymnase du Bugnon</p>
+
   </footer>
 </body>
 </html>

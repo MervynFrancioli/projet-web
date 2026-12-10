@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rules | Swiss Smash</title>
+    <!-- Toutes les pages utilisent les mêmes fichiers CSS et JavaScript. -->
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <!-- HEADER : le logo renvoie toujours vers la page d'accueil. -->
+    <header class="site-header">
+        <div class="top-bar">
+            <a class="brand" href="index.html" aria-label="Swiss Smash — Accueil">
+                <span class="logo" aria-hidden="true"></span>
+                <span>SWISS<span class="brand-accent">SMASH</span></span>
+            </a>
+            <!-- Ces deux réglages sont gérés dans script.js. -->
+            <div class="settings">
+                <button id="theme-toggle" type="button" aria-pressed="false">Mode sombre</button>
+                <div class="font-control">
+                    <label for="font-size">Taille du texte</label>
+                    <input id="font-size" type="range" min="90" max="140" step="5" value="100">
+                    <output id="font-value" for="font-size">100%</output>
+                </div>
+            </div>
+        </div>
+        <!-- NAVIGATION : href indique le nom du fichier HTML à ouvrir. -->
+        <nav class="main-nav" aria-label="Navigation principale">
+            <a href="ranking.html">Ranking</a>
+            <a href="characters.html">Characters</a>
+            <a href="events.html">Events</a>
+            <a href="rules.html" class="active" aria-current="page">Rules</a>
+        </nav>
+    </header>
+
+    <main id="main-content" class="empty-page content-width" aria-label="Rules">
+        <!-- PAGE VIDE : ajoute ici le futur contenu de la page Rules.
+             Exemple : <h1>Rules</h1> puis tes paragraphes, images ou tableaux. -->
+    </main>
+
+    <!-- FOOTER : modifie les remerciements ici, sur chaque page. -->
+    <footer class="site-footer">
+        <p><strong>Remerciements</strong> — À la communauté Smash suisse.</p>
+        <p class="footer-note">Projet indépendant de fans, non affilié à Nintendo.</p>
+    </footer>
+</body>
+</html>
