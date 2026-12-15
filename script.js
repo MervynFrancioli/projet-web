@@ -85,6 +85,12 @@ if (playButton && videoFrame) {
     });
 }
 
+const video = document.getElementById("intro-video");
+
+if (video) {
+    video.volume = 0.2;
+}
+
 // =========================================
 // INFORMATIONS DES JOUEURS
 // L'ordre des joueurs définit leur classement.
@@ -204,5 +210,526 @@ if (document.getElementById("player-name")) {
         document.getElementById("player-name")
             .textContent = "Joueur introuvable";
 
+    }
+}
+
+// ========================================
+// INFORMATIONS DES TOURNOIS
+// ========================================
+
+const events = [
+    {
+        id: "lausanne",
+        nom: "Weekl'E-Bou S10 #9",
+        date: "Nov 13th, 2026",
+        image: "",
+
+        // Les rencontres du premier tour
+        premiersMatchs: [
+            ["Nitrotro", "salami"],
+            ["Brokeassgwer2042", "Marco_polo"],
+            ["Tabazox", "Nana"],
+            ["Meranxy", "Sarag"],
+            ["Ice-Walker", "Dim0"],
+            ["Hikma", "2Demon"],
+            ["Perce", "noe"],
+            ["Smashkass", "RouXcarnage"],
+            ["Yuno", "rekii"],
+            ["Parmesan", "Deltar"],
+            ["Nvim", "Javos7"],
+            ["Hermes_le_dog", "Kitmin"],
+            ["Didi", "Funoma"],
+            ["Wismas", "NousSommesMercredi"],
+            ["Eggdarr", "M. Jus De Pomme"],
+            ["Aisu", "it's a-me"]
+
+
+        ],
+
+        // Les scores des rencontres
+        scores: {
+            "W1-1": [2, 0],
+            "W1-2": [2, 1],
+            "W1-3": [2, 0],
+            "W1-4": [2, 1],
+            "W1-5": [2, 0],
+            "W1-6": [2, 1],
+            "W1-7": [2, 0],
+            "W1-8": [2, 0],
+            "W1-9": [2, 0],
+            "W1-10": [0, 2],
+            "W1-11": [2, 0],
+            "W1-12": [2, 0],
+            "W1-13": [2, 0],
+            "W1-14": [0, 2],
+            "W1-15": [2, 0],
+            "W1-16": [2, 1],
+
+
+            "W2-1": [2, 0],
+            "W2-2": [2, 1],
+            "W2-3": [2, 0],
+            "W2-4": [2, 0],
+            "W2-5": [0, 2],
+            "W2-6": [1, 2],
+            "W2-7": [2, 0],
+            "W2-8": [2, 0],
+
+            "W3-1": [2, 0],
+            "W3-2": [1, 2],
+            "W3-3": [1, 2],
+            "W3-4": [2, 0],
+
+            "W4-1": [2, 0],
+            "W4-2": [2, 1],
+
+            "W5-1": [2, 0],
+
+      
+
+            "L1-1": [0, 2],
+            "L1-2": [0, 2],
+            "L1-3": [1, 2],
+            "L1-4": [1, 2],
+            "L1-5": [0, 2],
+            "L1-6": [1, 2],
+            "L1-7": [2, 0],
+            "L1-8": [0, 2],
+
+
+
+            "L2-1": [1, 2],
+            "L2-2": [1, 2],
+            "L2-3": [0, 2],
+            "L2-4": [0, 2],
+            "L2-5": [0, 2],
+            "L2-6": [1, 2],
+            "L2-7": [0, 2],
+            "L2-8": [2, 1],
+
+            "L3-1": [2, 0],
+            "L3-2": [0, 2],
+            "L3-3": [2, 1],
+            "L3-4": [2, 0],
+
+            "L4-1": [0, 2],
+            "L4-2": [2, 0],
+            "L4-3": [2, 1],
+            "L4-4": [2, 1],
+
+            "L5-1": [0, 2],
+            "L5-2": [1, 2],
+
+            "L6-1": [1, 2],
+            "L6-2": [1, 2],
+
+            "L7-1": [1, 3],
+
+            "L8-1": [3, 1],
+             
+
+
+            "GF-1": [3, 0]
+        }
+    },
+
+    {
+        id: "geneve",
+        nom: "Swiss Dome 2025",
+        date: "À définir",
+        image: "",
+
+        premiersMatchs: [],
+        scores: {}
+    }
+];
+
+// ========================================
+// AFFICHAGE DE LA LISTE DES TOURNOIS
+// ========================================
+
+const eventsList = document.getElementById("events-list");
+
+if (eventsList) {
+
+    events.forEach(event => {
+
+        // Création du lien vers le tournoi
+        const ligne = document.createElement("a");
+
+        ligne.className = "event-row";
+        ligne.href = "event-highlight.html?id=" + event.id;
+
+        // Image du tournoi (facultative)
+        if (event.image) {
+            const image = document.createElement("img");
+            image.src = event.image;
+            image.alt = "";
+            ligne.appendChild(image);
+        }
+
+        // Nom du tournoi
+        const nom = document.createElement("span");
+        nom.className = "event-name";
+        nom.textContent = event.nom;
+
+        // Nombre de participants
+        const participants = document.createElement("span");
+        participants.className = "event-participants";
+
+        participants.textContent =
+            event.premiersMatchs.length * 2 + " joueurs";
+
+        ligne.appendChild(nom);
+        ligne.appendChild(participants);
+
+        eventsList.appendChild(ligne);
+    });
+}
+// ========================================
+// CONSTRUCTION AUTOMATIQUE DU BRACKET
+// ========================================
+
+function creerBracket(event) {
+
+    const winners = [];
+    const losers = [];
+    const finales = [];
+
+    // Crée une référence vers le gagnant d'un match
+    function G(match) {
+        return {
+            match: match,
+            type: "gagnant"
+        };
+    }
+
+    // Crée une référence vers le perdant d'un match
+    function P(match) {
+        return {
+            match: match,
+            type: "perdant"
+        };
+    }
+
+    // Récupère le nom d'un joueur
+    function nomJoueur(entree) {
+
+        if (typeof entree === "string") {
+            return entree;
+        }
+
+        return entree.match[entree.type];
+    }
+
+    // Regroupe les joueurs deux par deux
+    function formerPaires(joueurs) {
+
+        const paires = [];
+
+        for (let i = 0; i < joueurs.length; i += 2) {
+
+            paires.push([
+                joueurs[i],
+                joueurs[i + 1]
+            ]);
+        }
+
+        return paires;
+    }
+
+    // Crée tous les matchs d'un round
+    function creerRound(titre, code, paires, bracket) {
+
+        const matchs = paires.map((paire, index) => {
+
+            const id = code + "-" + (index + 1);
+
+            const joueurs = paire.map(nomJoueur);
+
+            const score = event.scores[id] || [];
+
+            let gagnant = null;
+            let perdant = null;
+
+            // Vérifie que le résultat est utilisable
+            if (
+                joueurs[0] &&
+                joueurs[1] &&
+                Number.isInteger(score[0]) &&
+                Number.isInteger(score[1]) &&
+                score[0] >= 0 &&
+                score[1] >= 0 &&
+                score[0] !== score[1]
+            ) {
+
+                if (score[0] > score[1]) {
+                    gagnant = joueurs[0];
+                    perdant = joueurs[1];
+                } else {
+                    gagnant = joueurs[1];
+                    perdant = joueurs[0];
+                }
+            }
+
+            return {
+                id: id,
+                entrees: paire,
+                joueurs: joueurs,
+                score: score,
+                gagnant: gagnant,
+                perdant: perdant
+            };
+        });
+
+        bracket.push({
+            titre: titre,
+            matchs: matchs
+        });
+
+        return matchs;
+    }
+
+    // ====================================
+    // WINNERS BRACKET
+    // ====================================
+
+    let paires = event.premiersMatchs;
+    let numero = 1;
+
+    while (paires.length > 0) {
+
+        const matchs = creerRound(
+            paires.length === 1
+                ? "Winners Final"
+                : "Winners Round " + numero,
+
+            "W" + numero,
+            paires,
+            winners
+        );
+
+        if (matchs.length === 1) {
+            break;
+        }
+
+        // Les gagnants passent au tour suivant
+        paires = formerPaires(matchs.map(G));
+
+        numero++;
+    }
+
+    // ====================================
+    // LOSERS BRACKET
+    // ====================================
+
+    let tour = 1;
+
+    // Les perdants du premier tour winners
+    // constituent le premier tour losers
+    let survivants = creerRound(
+        "Losers Round " + tour,
+        "L" + tour,
+        formerPaires(winners[0].matchs.map(P)),
+        losers
+    );
+
+    for (let i = 1; i < winners.length; i++) {
+
+        // Les nouveaux perdants du winners
+        const entrants = winners[i].matchs
+            .map(P)
+            .reverse();
+
+        // Ils affrontent les survivants du losers
+        const rencontres = survivants.map((match, j) => [
+            G(match),
+            entrants[j]
+        ]);
+
+        tour++;
+
+        survivants = creerRound(
+            i === winners.length - 1
+                ? "Losers Final"
+                : "Losers Round " + tour,
+
+            "L" + tour,
+            rencontres,
+            losers
+        );
+
+        // Tour intermédiaire du losers
+        if (i < winners.length - 1) {
+
+            tour++;
+
+            survivants = creerRound(
+                "Losers Round " + tour,
+                "L" + tour,
+                formerPaires(survivants.map(G)),
+                losers
+            );
+        }
+    }
+
+    // ====================================
+    // GRANDE FINALE
+    // ====================================
+
+    const dernierW = winners[winners.length - 1].matchs[0];
+    const dernierL = survivants[0];
+
+    const finale = creerRound(
+        "Grand Final",
+        "GF",
+        [[G(dernierW), G(dernierL)]],
+        finales
+    )[0];
+
+    // Si le joueur du losers gagne la finale,
+    // une deuxième finale est nécessaire.
+
+    if (
+        finale.gagnant &&
+        finale.gagnant === finale.joueurs[1]
+    ) {
+        creerRound(
+            "Grand Final Reset",
+            "RESET",
+            [[G(dernierW), G(dernierL)]],
+            finales
+        );
+    }
+
+    return { winners, losers, finales };
+}
+
+// ========================================
+// AFFICHAGE GRAPHIQUE DES BRACKETS
+// ========================================
+
+function afficherBracket(rounds, id) {
+
+    const conteneur = document.getElementById(id);
+
+    // Création d'une colonne par round
+    rounds.forEach(round => {
+
+        const colonne = document.createElement("div");
+        colonne.className = "bracket-round";
+
+        const titre = document.createElement("h3");
+        titre.textContent = round.titre;
+
+        colonne.appendChild(titre);
+
+        const rencontres = document.createElement("div");
+        rencontres.className = "bracket-matches";
+
+        round.matchs.forEach(match => {
+
+            const bloc = document.createElement("div");
+            bloc.className = "bracket-match";
+
+            // Identifiant du match
+            const reference = document.createElement("small");
+            reference.textContent = match.id;
+
+            bloc.appendChild(reference);
+
+            // Création des deux lignes de joueurs
+            for (let i = 0; i < 2; i++) {
+
+                const ligne = document.createElement("div");
+                ligne.className = "bracket-player";
+
+                const nom = document.createElement("span");
+                nom.textContent = match.joueurs[i] || "À déterminer";
+
+                const score = document.createElement("span");
+                score.className = "bracket-score";
+
+                score.textContent =
+                    match.joueurs.every(Boolean)
+                        ? (match.score[i] ?? "-")
+                        : "-";
+
+                // Couleur spéciale pour le gagnant
+                if (
+                    match.gagnant &&
+                    match.joueurs[i] === match.gagnant
+                ) {
+                    ligne.classList.add("match-winner");
+                }
+
+                ligne.appendChild(nom);
+                ligne.appendChild(score);
+                bloc.appendChild(ligne);
+            }
+
+            rencontres.appendChild(bloc);
+        });
+
+        colonne.appendChild(rencontres);
+        conteneur.appendChild(colonne);
+    });
+}
+
+// ========================================
+// PAGE EVENT HIGHLIGHT
+// ========================================
+
+if (document.getElementById("event-name")) {
+
+    const parametres = new URLSearchParams(
+        window.location.search
+    );
+
+    const id = parametres.get("id");
+
+    const event = events.find(e => e.id === id);
+
+    if (event) {
+
+        document.getElementById("event-name")
+            .textContent = event.nom;
+
+        document.getElementById("event-info")
+            .textContent = event.date + " — " +
+            event.premiersMatchs.length * 2 + " joueurs";
+
+        const nombre = event.premiersMatchs.length * 2;
+
+        // Vérifie que le nombre de joueurs est compatible
+        if ([4, 8, 16, 32, 64].includes(nombre)) {
+
+            const bracket = creerBracket(event);
+
+            afficherBracket(
+                bracket.winners,
+                "winners-bracket"
+            );
+
+            afficherBracket(
+                bracket.losers,
+                "losers-bracket"
+            );
+
+            afficherBracket(
+                bracket.finales,
+                "grand-final"
+            );
+
+        } else {
+
+            document.getElementById("event-info")
+                .textContent += " — Bracket à compléter.";
+        }
+
+    } else {
+
+        document.getElementById("event-name")
+            .textContent = "Tournoi introuvable";
     }
 }

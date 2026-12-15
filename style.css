@@ -8,7 +8,7 @@
     --footer:#000000;
     --header-text :#1c1d22;
     --footer-text: #1c1d22;
-    --background: linear-gradient(70deg,#fff2f2,#ffbcbc);
+    --background: linear-gradient(70deg,#fff2f2,#ffc685);
     --surface: #ffffff;
     --text: #202126;
     --muted: #62646b;
@@ -26,7 +26,7 @@
     --footer:#000000;
     --header-text :#ffffff;
     --footer-text: #ffffff;
-    --background: linear-gradient(135deg,#1d0909,#4e1919);
+    --background: linear-gradient(135deg,#0f0202,#411111);
     --surface: #202126;
     --text: #f3f3f5;
     --muted: #b9b9c2;
@@ -424,4 +424,146 @@ footer{
 
 .ranking-row:nth-child(3) {
     border: 2px solid #cd6b32;
+}
+
+/* ========================================
+   PAGE EVENTS
+   ======================================== */
+
+.events-container {
+    width: 90%;
+    max-width: 1400px;
+    margin: 3rem auto;
+}
+
+.events-container h1 {
+    text-align: center;
+    font-size: 2.5rem;
+}
+
+/* Une ligne de la liste des tournois */
+.event-row {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+
+    background: var(--surface);
+    color: var(--text);
+
+    padding: 1.5rem;
+    margin-bottom: 10px;
+
+    border-radius: 8px;
+    border-left: 5px solid var(--accent);
+
+    text-decoration: none;
+
+    transition: transform 0.2s;
+}
+
+.event-row:hover {
+    transform: scale(1.02);
+}
+
+/* Logo du tournoi */
+.event-row img {
+    width: 70px;
+    height: 70px;
+    object-fit: contain;
+}
+
+/* Nom du tournoi */
+.event-name {
+    font-family: "Exo 2", sans-serif;
+    font-size: 1.6rem;
+    font-weight: 800;
+    font-style: italic;
+
+    flex: 1;
+}
+
+.event-participants {
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+/* ========================================
+   TOURNOI : BRACKETS
+   ======================================== */
+
+/* Zone permettant de scroller horizontalement */
+.bracket-scroll {
+    display: flex;
+    gap: 50px;
+
+    overflow-x: auto;
+    padding: 20px 10px 30px;
+}
+
+/* Colonne contenant un round */
+.bracket-round {
+    display: flex;
+    flex-direction: column;
+
+    min-width: 200px;
+    flex-shrink: 0;
+}
+
+/* Titre du round */
+.bracket-round h3 {
+    text-align: center;
+    font-size: 1rem;
+    margin-bottom: 25px;
+}
+
+/* Espacement des matchs */
+.bracket-matches {
+    display: flex;
+    flex-direction: column;
+
+    justify-content: space-around;
+
+    flex: 1;
+    gap: 30px;
+}
+
+/* Bloc d'un match */
+.bracket-match {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+/* Identifiant du match */
+.bracket-match small {
+    display: block;
+    padding: 5px 10px;
+    color: var(--muted);
+    font-size: 0.7rem;
+}
+
+/* Ligne d'un joueur */
+.bracket-player {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 10px;
+    gap: 10px;
+
+    border-top: 1px solid var(--line);
+}
+
+/* Score du joueur */
+.bracket-score {
+    font-weight: bold;
+    text-align: center;
+    min-width: 25px;
+}
+
+/* Joueur ayant gagné le match */
+.match-winner {
+    background: rgba(40, 170, 90, 0.2);
+    font-weight: bold;
 }

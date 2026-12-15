@@ -7,6 +7,7 @@
     <!-- Toutes les pages utilisent les mêmes fichiers CSS et JavaScript. -->
     <link rel="stylesheet" href="style.css">
     <script src="script.js" defer></script>
+    <script src="events.js" defer></script>
 </head>
 <body>
     <!-- HEADER : le logo renvoie toujours vers la page d'accueil. -->
@@ -42,6 +43,28 @@
         </nav>
         <!-- PAGE VIDE : ajoute ici le futur contenu de la page Event highlight.
              Exemple : <h1>Event highlight</h1> puis tes paragraphes, images ou tableaux. -->
+             <main>
+
+    <section class="events-container">
+
+        
+
+        <!-- Informations du tournoi -->
+        <h1 id="event-name"></h1>
+        <p id="event-info"></p>
+
+        <h2>Winners Bracket</h2>
+        <div id="winners-bracket" class="bracket-scroll"></div>
+
+        <h2>Losers Bracket</h2>
+        <div id="losers-bracket" class="bracket-scroll"></div>
+
+        <h2>Grand Final</h2>
+        <div id="grand-final" class="bracket-scroll"></div>
+
+    </section>
+
+</main>
     </main>
 
     <!-- FOOTER : modifie les remerciements ici, sur chaque page. -->

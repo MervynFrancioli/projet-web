@@ -7,6 +7,7 @@
     <!-- Toutes les pages utilisent les mêmes fichiers CSS et JavaScript. -->
     <link rel="stylesheet" href="style.css">
     <script src="script.js" defer></script>
+    <script src="events.js" defer></script>
 </head>
 <body>
     <!-- HEADER : le logo renvoie toujours vers la page d'accueil. -->
@@ -38,10 +39,23 @@
     <main id="main-content" class="empty-page content-width" aria-label="Events">
         <!-- Liens temporaires : tu pourras les déplacer dans tes futures cartes ou listes. -->
         <nav class="sub-nav" aria-label="Navigation de la section">
-            <a href="event-highlight.html">Event highlight</a>
+            
         </nav>
         <!-- PAGE VIDE : ajoute ici le futur contenu de la page Events.
              Exemple : <h1>Events</h1> puis tes paragraphes, images ou tableaux. -->
+
+            <main>
+
+    <section class="events-container">
+
+        <h1>Swiss Events</h1>
+
+        <!-- Le JavaScript ajoutera les tournois ici -->
+        <div id="events-list"></div>
+
+    </section>
+
+</main>
     </main>
 
     <!-- FOOTER : modifie les remerciements ici, sur chaque page. -->
