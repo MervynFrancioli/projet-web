@@ -222,7 +222,7 @@ const events = [
         id: "lausanne",
         nom: "Weekl'E-Bou S10 #9",
         date: "Nov 13th, 2026",
-        image: "",
+        image: "img/Weeklebou.png",
 
         // Les rencontres du premier tour
         premiersMatchs: [
@@ -337,7 +337,7 @@ const events = [
         id: "geneve",
         nom: "Swiss Dome 2025",
         date: "À définir",
-        image: "",
+        image: "img/SwissDome.jpg",
 
         premiersMatchs: [],
         scores: {}
@@ -351,34 +351,21 @@ const events = [
 const eventsList = document.getElementById("events-list");
 
 if (eventsList) {
-
     events.forEach(event => {
-
-        // Création du lien vers le tournoi
         const ligne = document.createElement("a");
-
         ligne.className = "event-row";
         ligne.href = "event-highlight.html?id=" + event.id;
 
-        // Image du tournoi (facultative)
-        if (event.image) {
-            const image = document.createElement("img");
-            image.src = event.image;
-            image.alt = "";
-            ligne.appendChild(image);
-        }
+        // image de fond de l'event
+        ligne.style.setProperty("--event-image", `url("${event.image}")`);
 
-        // Nom du tournoi
         const nom = document.createElement("span");
         nom.className = "event-name";
         nom.textContent = event.nom;
 
-        // Nombre de participants
         const participants = document.createElement("span");
-        participants.className = "event-participants";
-
-        participants.textContent =
-            event.premiersMatchs.length * 2 + " joueurs";
+        participants.className = "event-count";
+        participants.textContent = event.premiersMatchs.length * 2 + " - Joueurs";
 
         ligne.appendChild(nom);
         ligne.appendChild(participants);
