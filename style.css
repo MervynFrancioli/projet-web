@@ -107,7 +107,7 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 .logo::before, .logo::after {
     content: "";
     position: absolute;
-    background: white;
+    background: var(--header);
 }
 .logo::before { width: 20%; height: 100%; left: 25%; }
 .logo::after { width: 100%; height: 10%; top: 62%; }
@@ -302,4 +302,126 @@ footer{
     .video-frame { min-height: 240px; }
     .video-cover { gap: .6rem; }
     .intro-box { padding: 1.2rem; }
+}
+
+
+/* =========================================
+   PAGE RANKING
+   ========================================= */
+
+/* Conteneur principal du classement */
+.ranking-container {
+    width: 90%;
+    max-width: 850px;
+    margin: 3rem auto;
+}
+
+/* Titre de la page */
+.ranking-container h1 {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+/* Liste des joueurs */
+.ranking-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 2rem;
+}
+
+/* Une ligne du classement */
+.ranking-row {
+    display: grid;
+
+    /* Classement | Nom | Personnage */
+    grid-template-columns: 70px 1fr 60px;
+
+    align-items: center;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+
+    padding: 1rem;
+    margin-bottom: 8px;
+
+    transition: transform 0.2s;
+}
+
+/* Animation au passage de la souris */
+.ranking-row:hover {
+    transform: scale(1.02);
+}
+
+.russo-one-regular {
+  font-family: "Russo One", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+
+/* Numéro du classement */
+.ranking-number {
+    font-size: 2rem;
+    font-weight: 900;
+    font-style: italic;
+    text-align: center;
+    color: var(--text);
+}
+
+/* Nom du joueur */
+.ranking-name {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: var(--text);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    text-align: center;
+    font-family: "Russo One", sans-serif;
+}
+
+/* Couleur du nom au passage de la souris */
+.ranking-name:hover {
+    color: var(--accent);
+    text-decoration: underline;
+}
+
+/* Emplacement du personnage */
+.ranking-character {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Image du personnage */
+.ranking-character img {
+    width: 45px;
+    height: 45px;
+    object-fit: contain;
+}
+
+/* Première place : or */
+.ranking-row:nth-child(1) .ranking-number {
+    color: #d4af37;
+}
+
+/* Deuxième place : argent */
+.ranking-row:nth-child(2) .ranking-number {
+    color: #a5a9b4;
+}
+
+/* Troisième place : bronze */
+.ranking-row:nth-child(3) .ranking-number {
+    color: #cd6b32;
+}
+
+.ranking-row:nth-child(1) {
+    border: 2px solid #d4af37;
+}
+
+.ranking-row:nth-child(2) {
+    border: 2px solid #a5a9b4;
+}
+
+.ranking-row:nth-child(3) {
+    border: 2px solid #cd6b32;
 }

@@ -1,5 +1,8 @@
 <!DOCTYPE html>
 <html lang="fr">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Russo+One&display=swap" rel="stylesheet">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,6 +10,7 @@
     <!-- Toutes les pages utilisent les mêmes fichiers CSS et JavaScript. -->
     <link rel="stylesheet" href="style.css">
     <script src="script.js" defer></script>
+    <script src="players.js" defer></script>
 </head>
 <body>
     <!-- HEADER : le logo renvoie toujours vers la page d'accueil. -->
@@ -38,11 +42,25 @@
     <main id="main-content" class="empty-page content-width" aria-label="Ranking">
         <!-- Liens temporaires : tu pourras les déplacer dans tes futures cartes ou listes. -->
         <nav class="sub-nav" aria-label="Navigation de la section">
-            <a href="info-player.html">Info player</a>
+           
             <a href="player-of-the-month.html">Player of the month</a>
         </nav>
         <!-- PAGE VIDE : ajoute ici le futur contenu de la page Ranking.
              Exemple : <h1>Ranking</h1> puis tes paragraphes, images ou tableaux. -->
+             <main>
+
+    <section class="ranking-container">
+
+        <h1>Swiss Ranking — Top 15</h1>
+
+        <!-- Le JavaScript ajoutera les 15 joueurs ici -->
+        <ol id="ranking-list" class="ranking-list"></ol>
+
+        
+
+    </section>
+
+</main>
     </main>
 
     <!-- FOOTER : modifie les remerciements ici, sur chaque page. -->

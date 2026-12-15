@@ -84,3 +84,125 @@ if (playButton && videoFrame) {
         iframe.focus();
     });
 }
+
+// =========================================
+// INFORMATIONS DES JOUEURS
+// L'ordre des joueurs définit leur classement.
+// =========================================
+
+const joueurs = [
+    { nom: "DEOX6", perso: "Byleth", image: "img/icon/BylethHeadSSBU.png", bio: "" },
+    { nom: "NITROTRO", perso: "Bowser", image: "img/icon/BowserHeadSSBU.png", bio: "" },
+    { nom: "YUNO", perso: "Pokemon trainer", image: "img/icon/PokemonTrainerHeadSSBU.png", bio: "" },
+    { nom: "FARFABOULETTE", perso: "Heros", image: "img/icon/HeroHeadSSBU.png", bio: "" },
+    { nom: "HARPER", perso: "Snake", image: "img/icon/SnakeHeadSSBU.png", bio: "" },
+    { nom: "PHONKY", perso: "Pac-Man", image: "img/icon/Pac-ManHeadSSBU.png", bio: "" },
+    { nom: "ELDEN CROW", perso: "Falco", image: "img/icon/FalcoHeadSSBU.png", bio: "" },
+    { nom: "FIREXBOY97", perso: "Ganondorf", image: "img/icon/GanondorfHeadSSBU.png", bio: "" },
+    { nom: "GEBJALIA", perso: "Young Link", image: "img/icon/YoungLinkHeadSSBU.png", bio: "" },
+    { nom: "MATTHRA", perso: "Mii Brawler", image: "img/icon/MiiBrawlerHeadSSBU.png", bio: "" },
+    { nom: "MERANXY", perso: "Inkling", image: "img/icon/InklingHeadSSBU.png", bio: "" },
+    { nom: "DAMOCLÈS", perso: "Mewtwo", image: "img/icon/MewtwoHeadSSBU.png", bio: "" },
+    { nom: "HERMES_LE_DOG", perso: "Duo duck hunt", image: "img/icon/DuckHuntHeadSSBU.png", bio: "" },
+    { nom: "TABAZOX", perso: "Kazuya", image: "img/icon/KazuyaHeadSSBU.png", bio: "" },
+    { nom: "NVIM", perso: "Samus", image: "img/icon/SamusHeadSSBU.png", bio: "" }
+];
+
+// =========================================
+// CRÉATION AUTOMATIQUE DU CLASSEMENT
+// =========================================
+
+// Récupère la liste présente dans le HTML
+const liste = document.getElementById("ranking-list");
+
+// Vérifie que nous sommes sur la page Ranking
+if (liste) {
+
+    joueurs.forEach((joueur, index) => {
+
+        // Création d'une ligne
+        const ligne = document.createElement("li");
+        ligne.className = "ranking-row";
+
+        // Numéro du classement
+        const rang = document.createElement("span");
+        rang.className = "ranking-number";
+        rang.textContent = index + 1;
+
+        // Nom cliquable du joueur
+        const nom = document.createElement("a");
+        nom.className = "ranking-name";
+        nom.textContent = joueur.nom;
+
+        // Lien vers les informations du joueur
+        nom.href = "info-player.html?joueur=" + (index + 1);
+
+        // Conteneur de l'image du personnage
+        const icone = document.createElement("span");
+        icone.className = "ranking-character";
+
+        // Affiche l'image si elle a été renseignée
+        if (joueur.image) {
+            const image = document.createElement("img");
+            image.src = joueur.image;
+            image.alt = joueur.perso;
+            icone.appendChild(image);
+        } else {
+            icone.textContent = "—";
+        }
+
+        // Assemble les éléments dans la ligne
+        ligne.appendChild(rang);
+        ligne.appendChild(nom);
+        ligne.appendChild(icone);
+
+        // Ajoute la ligne au classement
+        liste.appendChild(ligne);
+    });
+}
+
+// =========================================
+// PAGE D'INFORMATIONS DU JOUEUR
+// =========================================
+
+// Vérifie que nous sommes sur info-player.html
+if (document.getElementById("player-name")) {
+
+    // Récupère le numéro du joueur dans l'adresse
+    const parametres = new URLSearchParams(window.location.search);
+
+    const numero = Number(parametres.get("joueur"));
+
+    // Retrouve le joueur dans le tableau
+    const joueur = joueurs[numero - 1];
+
+    // Vérifie que le joueur existe
+    if (joueur) {
+
+        document.getElementById("player-name")
+            .textContent = joueur.nom;
+
+        document.getElementById("player-rank")
+            .textContent = "Classement : #" + numero;
+
+        document.getElementById("player-character")
+            .textContent = "Main : " + joueur.perso;
+
+        document.getElementById("player-bio")
+            .textContent = joueur.bio;
+
+        // Affiche l'image de son personnage
+        if (joueur.image) {
+            const image = document.getElementById("player-image");
+            image.src = joueur.image;
+            image.alt = joueur.perso;
+            image.hidden = false;
+        }
+
+    } else {
+
+        document.getElementById("player-name")
+            .textContent = "Joueur introuvable";
+
+    }
+}
