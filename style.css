@@ -616,3 +616,75 @@ footer{
     background: rgba(40, 170, 90, 0.2);
     font-weight: bold;
 }
+
+/* ========================================
+   DARK PATTERN - RANKING
+   ======================================== */
+
+/* Fenêtre principale */
+#ranking-popup {
+    width: 90%;
+    max-width: 450px;
+
+    background: var(--surface);
+    color: var(--text);
+
+    border: 2px solid var(--accent);
+    border-radius: 15px;
+
+    padding: 2rem;
+    text-align: center;
+
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+}
+
+/* Assombrit le site derrière la fenêtre */
+#ranking-popup::backdrop {
+    background: rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(4px);
+}
+
+/* Question */
+#popup-question {
+    font-size: 1.8rem;
+    margin-bottom: 25px;
+}
+
+/* Bouton OUI : grand et attractif */
+#popup-yes {
+    display: block;
+    width: 100%;
+
+    background: #c91d32;
+    color: white;
+
+    border: none;
+    border-radius: 50px;
+
+    padding: 18px;
+    font-size: 1.6rem;
+    font-weight: 900;
+
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+/* Animation du bouton OUI */
+#popup-yes:hover {
+    transform: scale(1.04);
+}
+
+/* Bouton NON : discret et peu attractif */
+#popup-no {
+    display: block;
+    margin: 20px auto 0;
+
+    background: transparent;
+    border: none;
+
+    color: var(--muted);
+    font-size: 0.85rem;
+    text-decoration: underline;
+
+    cursor: pointer;
+}

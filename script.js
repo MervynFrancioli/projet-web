@@ -107,7 +107,7 @@ const joueurs = [
     { nom: "FIREXBOY97", perso: "Ganondorf", image: "img/icon/GanondorfHeadSSBU.png", bio: "" },
     { nom: "GEBJALIA", perso: "Young Link", image: "img/icon/YoungLinkHeadSSBU.png", bio: "" },
     { nom: "MATTHRA", perso: "Mii Brawler", image: "img/icon/MiiBrawlerHeadSSBU.png", bio: "" },
-    { nom: "MERANXY", perso: "Inkling", image: "img/icon/InklingHeadSSBU.png", bio: "" },
+    { nom: "MERANXY", perso: "Inkling", image: "img/icon/InklingHeadSSBU.png", bio: "C'est moi wsh" },
     { nom: "DAMOCLÈS", perso: "Mewtwo", image: "img/icon/MewtwoHeadSSBU.png", bio: "" },
     { nom: "HERMES_LE_DOG", perso: "Duo duck hunt", image: "img/icon/DuckHuntHeadSSBU.png", bio: "" },
     { nom: "TABAZOX", perso: "Kazuya", image: "img/icon/KazuyaHeadSSBU.png", bio: "" },
@@ -719,4 +719,45 @@ if (document.getElementById("event-name")) {
         document.getElementById("event-name")
             .textContent = "Tournoi introuvable";
     }
+}
+// ========================================
+// DARK PATTERN - RANKING
+// ========================================
+
+const popup = document.getElementById("ranking-popup");
+const popupYes = document.getElementById("popup-yes");
+const popupNo = document.getElementById("popup-no");
+const question = document.getElementById("popup-question");
+
+// Vérifie que la pop-up existe sur cette page
+if (popup) {
+
+    // Ouvre automatiquement la fenêtre
+    popup.showModal();
+
+    // Fonction permettant de répondre
+    function repondre(message) {
+
+        // Remplace la question par la réponse
+        question.textContent = message;
+
+        // Cache les deux boutons
+        popupYes.style.display = "none";
+        popupNo.style.display = "none";
+
+        // Ferme la fenêtre après 1,2 seconde
+        setTimeout(() => {
+            popup.close();
+        }, 1200);
+    }
+
+    // Si l'utilisateur clique sur OUI
+    popupYes.addEventListener("click", () => {
+        repondre("Parfait !");
+    });
+
+    // Si l'utilisateur clique sur NON
+    popupNo.addEventListener("click", () => {
+        repondre("Dommage...");
+    });
 }
